@@ -20,7 +20,8 @@
   <a href="#screenshots">Screenshots</a> ·
   <a href="#settings">Settings</a> ·
   <a href="#common-questions">Common questions</a> ·
-  <a href="#building-from-source">Building from source</a>
+  <a href="#building-from-source">Building from source</a> ·
+  <a href="#recommended-plugins">Recommended plugins</a>
 </p>
 
 ## What does it do?
