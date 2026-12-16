@@ -145,7 +145,13 @@ export function createManifest({ repository, tag, archiveName, archiveBytes, pro
     return [{
         guid: '60f798d5-340e-47bc-b618-50a1a040d454',
         name: 'DailySpotlight',
-        description: 'Daily movie and series picks from each user\'s accessible libraries. The home row is automatically injected into the legacy Jellyfin Web layout; native clients are not modified.',
+        description: 'Adds a configurable row of daily movie and series picks to the legacy ' +
+            'Jellyfin Web home screen. Report issues or recommend improvements on ' +
+            '<a href="https://github.com/MFerretti27/DailySpotlight/issues">GitHub</a>. ' +
+            '<br><br>Other recommended plugins: ' +
+            '<a href="https://github.com/MFerretti27/StudioHubs">StudioHubs</a>, ' +
+            '<a href="https://github.com/MFerretti27/HomeFusion">HomeFusion</a>, and ' +
+            '<a href="https://github.com/MFerretti27/JellyfinEnhancedSearch">Jellyfin Enhanced Search</a>.',
         overview: 'Rediscover your library with daily media picks.',
         owner: repository.split('/')[0],
         category: 'General',

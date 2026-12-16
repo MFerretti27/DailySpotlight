@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Jellyfin-12.4-AA5CC3?logo=jellyfin&amp;logoColor=white&amp;labelColor=black" alt="Targets Jellyfin 12.4">
   <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&amp;logoColor=white&amp;labelColor=black" alt="Built for .NET 10">
   <a href="https://github.com/MFerretti27/DailySpotlight/releases"><img src="https://img.shields.io/github/downloads/MFerretti27/DailySpotlight/total?label=downloads&amp;logo=github&amp;labelColor=black&amp;color=00B3A4" alt="Total GitHub release downloads"></a>
-  <a href="https://github.com/MFerretti27/DailySpotlight/actions/workflows/ci.yml"><img src="https://github.com/MFerretti27/DailySpotlight/actions/workflows/ci.yml/badge.svg" alt="Build and test status"></a>
+  <a href="https://github.com/MFerretti27/DailySpotlight/actions/workflows/ci.yml"><img src="https://github.com/MFerretti27/DailySpotlight/actions/workflows/ci.yml/badge.svg" alt="Checks on main"></a>
   <a href="https://github.com/MFerretti27/DailySpotlight/commits/main/"><img src="https://img.shields.io/github/last-commit/MFerretti27/DailySpotlight/main?label=updated&amp;labelColor=black&amp;color=00A4DC" alt="Last commit on main"></a>
 </p>
 
@@ -49,13 +49,14 @@ DailySpotlight adds a horizontally scrolling row of daily picks to the legacy Je
    https://github.com/MFerretti27/DailySpotlight/releases/latest/download/manifest.json
    ```
 
-3. Open **Catalog**, select **DailySpotlight**, and install it.
-4. Restart Jellyfin, then open **Dashboard > Plugins > Daily Spotlight** to configure the row.
+3. Open **Catalog**, find **DailySpotlight**, and install it.
+4. Restart Jellyfin, refresh the legacy Jellyfin Web page, and open Home.
+5. Open **Dashboard > Plugins > Daily Spotlight** to configure the row.
 
 ### Manual installation
 
-1. Back up your Jellyfin configuration and stop Jellyfin.
-2. Download the plugin ZIP from [Releases](https://github.com/MFerretti27/DailySpotlight/releases).
+1. Download the plugin ZIP from [Releases](https://github.com/MFerretti27/DailySpotlight/releases), or build it from source.
+2. Back up your Jellyfin configuration and stop Jellyfin.
 3. Create a `DailySpotlight_<version>` folder inside the `plugins` folder in your Jellyfin data directory, replacing `<version>` with the version in the ZIP, and extract the ZIP there. For the official Docker image, this is normally `/config/plugins/DailySpotlight_<version>/`.
 4. Start Jellyfin, reload the legacy Jellyfin Web page, and configure the plugin in **Dashboard > Plugins > Daily Spotlight**.
 
@@ -99,6 +100,22 @@ Open **Dashboard > Plugins > Daily Spotlight**. Settings are applied server-wide
 Picks remain stable while the eligible library, watched state, user, and settings are unchanged, unless the user shuffles. New media, removals, permission changes, and watched-state changes can alter the row during the day. Consecutive days may include some of the same titles; this is daily random discovery, not a no-repeat scheduler. Small libraries may show fewer picks than requested.
 
 The server re-queries eligible items for each request so permission changes are respected; it does not use an all-day permission cache. No recommendation database or scheduled task is required. Very large libraries may take longer because eligible candidates are loaded and sorted for each request.
+
+### Positions
+
+The row can be placed:
+
+- At the top of Home
+- After My Media
+- After Continue Watching
+- After Latest Media
+- After Next Up
+- After Continue Listening
+- After Continue Reading
+- After Live TV
+- After Active Recordings
+
+If the selected native section is not shown for a user, the row falls back to after My Media.
 
 ## Common questions
 
@@ -146,22 +163,23 @@ The response is a standard JSON envelope:
 
 ## Building from source
 
-Run the server and web tests and checks:
+Install Node.js 22 or newer and the .NET 10 SDK, then run:
 
 ```sh
-dotnet test tests/DailySpotlight.Tests/DailySpotlight.Tests.csproj -c Release
 npm ci
-npm test
 npm run check
-```
-
-To build a release candidate locally, run:
-
-```sh
+npm test
+dotnet test tests/DailySpotlight.Tests/DailySpotlight.Tests.csproj -c Release
 npm run build:plugin
 ```
 
-This installs the Node test dependencies, runs the .NET and web tests, builds the plugin ZIP, and generates a manifest preview in `artifacts/`. The version is selected from local Git tags using the release workflow's next-version rule; pass `--version X.Y.Z` to choose a specific version. This command does not create or push a Git tag or publish a GitHub Release. The manifest preview points to the future release URL, so install the ZIP manually to test it before publishing.
+The build command installs the Node test dependencies, runs the .NET and web tests, builds the plugin ZIP, and generates a manifest preview in `artifacts/`. The version is selected from local Git tags using the release workflow's next-version rule; pass `--version X.Y.Z` to choose a specific version. This command does not create or push a Git tag or publish a GitHub Release. The manifest preview points to the future release URL, so install the ZIP manually to test it before publishing.
+
+The plugin DLL is built at:
+
+```text
+Jellyfin.Plugin.DailySpotlight/bin/Release/net10.0/Jellyfin.Plugin.DailySpotlight.dll
+```
 
 VS Code build, test, and package tasks are included. CI runs server, web, and release-manifest tests and uploads the plugin ZIP. `build.yaml` is for Jellyfin's plugin build tooling; it is not the hosted plugin repository manifest.
 
@@ -170,8 +188,9 @@ VS Code build, test, and package tasks are included. CI runs server, web, and re
 After using Jellyfin for more than seven years, here are some community plugins and projects I recommend for customizing your setup:
 
 - [StudioHubs](https://github.com/MFerretti27/StudioHubs)
-- [Jellyfin Enhanced](https://github.com/n00bcodr/Jellyfin-Enhanced/blob/main/README.md)
 - [HomeFusion](https://github.com/MFerretti27/HomeFusion)
+- [Jellyfin Enhanced Search](https://github.com/MFerretti27/JellyfinEnhancedSearch)
+- [Jellyfin Enhanced](https://github.com/n00bcodr/Jellyfin-Enhanced/blob/main/README.md)
 - [Discord Notifier](https://github.com/cedev-1/jellyfin-plugin-DiscordNotifier)
 
 List of known other Great Plugins:
