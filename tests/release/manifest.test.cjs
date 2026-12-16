@@ -34,6 +34,23 @@ test('generates a Jellyfin repository array with pinned asset URL, ABI and exact
     assert.deepEqual(JSON.parse(JSON.stringify(manifest)), manifest);
 });
 
+test('catalog description matches build metadata and links to related projects', async () => {
+    const { createManifest } = await modulePromise;
+    const description = createManifest(input)[0].description;
+    const buildYaml = readFileSync('build.yaml', 'utf8');
+    const yamlDescription = /^description: >-\n((?:  .*\n)+)/m.exec(buildYaml);
+    assert.ok(yamlDescription);
+    assert.equal(description, yamlDescription[1].trim().split(/\n  /).join(' '));
+    for (const [repository, label] of [
+        ['DailySpotlight/issues', 'GitHub'],
+        ['StudioHubs', 'StudioHubs'],
+        ['HomeFusion', 'HomeFusion'],
+        ['JellyfinEnhancedSearch', 'Jellyfin Enhanced Search']
+    ]) {
+        assert.ok(description.includes(`<a href="https://github.com/MFerretti27/${repository}">${label}</a>`));
+    }
+});
+
 test('preserves and sorts published releases with clickable changelog links', async () => {
     const { createManifest } = await modulePromise;
     const older = version => createManifest({
