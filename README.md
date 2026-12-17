@@ -43,10 +43,10 @@ DailySpotlight adds a row of random daily movie and/or series picks to the Jelly
 ### Plugin catalog
 
 1. Open **Dashboard > Plugins > Repositories** in Jellyfin.
-2. Add a repository named **DailySpotlight** with this URL:
+2. Add a repository with this URL:
 
-   ```text
-   https://github.com/MFerretti27/DailySpotlight/releases/latest/download/manifest.json
+    ```text
+   https://raw.githubusercontent.com/MFerretti27/JellyfinPluginManifest/main/manifest.json
    ```
 
 3. Open **Catalog**, find **DailySpotlight**, and install it.
