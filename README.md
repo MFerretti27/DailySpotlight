@@ -195,3 +195,8 @@ After using Jellyfin for more than seven years, here are some community plugins 
 
 List of known other Great Plugins:
 [awesome-jellyfin](https://github.com/awesome-jellyfin/awesome-jellyfin)
+
+## Support
+
+- **Issues:** [GitHub Issues](../../issues)
+- **Community:** [Jellyfin Forums](https://forum.jellyfin.org/)
