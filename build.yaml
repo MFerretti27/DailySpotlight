@@ -7,7 +7,7 @@ framework: "net10.0"
 overview: "Rediscover your library with daily media picks."
 description: >-
   Adds a configurable row of daily movie and series picks to the 
-  Jellyfin home screen. Report issues:
+  Jellyfin home screen. Report issues or recommend improvements:
   https://github.com/MFerretti27/DailySpotlight/issues
 category: "General"
 owner: "DailySpotlight contributors"
