@@ -146,7 +146,7 @@ export function createManifest({ repository, tag, archiveName, archiveBytes, pro
         guid: '60f798d5-340e-47bc-b618-50a1a040d454',
         name: 'DailySpotlight',
         description: 'Adds a configurable row of daily movie and series picks to the  ' +
-            'Jellyfin home screen. Report issues: ' +
+            'Jellyfin home screen. Report issues or recommend improvements: ' +
             'https://github.com/MFerretti27/DailySpotlight/issues',
         overview: 'Rediscover your library with daily media picks.',
         owner: repository.split('/')[0],
