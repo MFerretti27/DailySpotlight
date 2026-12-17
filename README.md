@@ -26,7 +26,7 @@
 
 ## What does it do?
 
-DailySpotlight adds a horizontally scrolling row of daily picks to the legacy Jellyfin Web home screen.
+DailySpotlight adds a row of random daily movie and/or series picks to the Jellyfin home screen
 
 - **Personalized picks:** selects from the movies and series each signed-in user can access, respecting library permissions and content restrictions.
 - **Daily shuffle:** picks are deterministic for each user and calendar day, with a configurable time zone and an optional shuffle button for a fresh selection.
@@ -36,7 +36,7 @@ DailySpotlight adds a horizontally scrolling row of daily picks to the legacy Je
 - **Simple setup:** configure the plugin in the dashboard; its companion script is injected automatically.
 
 > [!IMPORTANT]
-> DailySpotlight targets **Jellyfin Server 12.4 / .NET 10** and the **legacy Jellyfin Web home layout**. It does not target Jellyfin 10.10/10.11, the modern web layout, or native TV/mobile home screens. A server plugin alone cannot add UI to every Jellyfin client.
+> DailySpotlight targets **Jellyfin Server 12.4 / .NET 10**. It does not target Jellyfin 10.10/10.11 or native TV/mobile home screens. A server plugin alone cannot add UI to every Jellyfin client.
 
 ## Installation
 
@@ -50,7 +50,7 @@ DailySpotlight adds a horizontally scrolling row of daily picks to the legacy Je
    ```
 
 3. Open **Catalog**, find **DailySpotlight**, and install it.
-4. Restart Jellyfin, refresh the legacy Jellyfin Web page, and open Home.
+4. Restart Jellyfin, refresh the Jellyfin Web page, and open Home.
 5. Open **Dashboard > Plugins > Daily Spotlight** to configure the row.
 
 ### Manual installation
@@ -58,13 +58,13 @@ DailySpotlight adds a horizontally scrolling row of daily picks to the legacy Je
 1. Download the plugin ZIP from [Releases](https://github.com/MFerretti27/DailySpotlight/releases), or build it from source.
 2. Back up your Jellyfin configuration and stop Jellyfin.
 3. Create a `DailySpotlight_<version>` folder inside the `plugins` folder in your Jellyfin data directory, replacing `<version>` with the version in the ZIP, and extract the ZIP there. For the official Docker image, this is normally `/config/plugins/DailySpotlight_<version>/`.
-4. Start Jellyfin, reload the legacy Jellyfin Web page, and configure the plugin in **Dashboard > Plugins > Daily Spotlight**.
+4. Start Jellyfin, reload the Jellyfin Web page, and configure the plugin in **Dashboard > Plugins > Daily Spotlight**.
 
 ## Using DailySpotlight
 
-After installation or an update, restart Jellyfin and reload the legacy Jellyfin Web page. DailySpotlight injects its companion script automatically; you do not need to edit `index.html` or reapply a script tag after Web updates.
+After installation or an update, restart Jellyfin and reload the Jellyfin Web page. DailySpotlight injects its companion script automatically; you do not need to edit `index.html` or reapply a script tag after Web updates.
 
-- The row appears on the legacy Web home screen at the position selected by the administrator.
+- The row appears on the Jellyfin Web home screen at the position selected by the administrator.
 - Select a poster to open its Jellyfin item details. Use the shuffle button beside the row title to request a different set of picks for the current day.
 - The row refreshes when Home is shown, when the browser becomes visible, and about once a minute while visible.
 - The plugin row is not part of Jellyfin's built-in **Home > Section Order** list.
@@ -121,7 +121,7 @@ If the selected native section is not shown for a user, the row falls back to af
 
 ### Why don't I see the row?
 
-The row is only injected into the **legacy Jellyfin Web home layout**. It is not displayed in the modern web layout or native TV/mobile apps. Confirm the plugin is enabled, restart Jellyfin after installation or updates, and reload the legacy Web page.
+Confirm the plugin is enabled and restart Jellyfin after installation or updates. Native TV/mobile apps are not supported.
 
 ### Why are there fewer picks than the configured count?
 
