@@ -6,13 +6,9 @@ targetAbi: "12.4.0.0"
 framework: "net10.0"
 overview: "Rediscover your library with daily media picks."
 description: >-
-  Adds a configurable row of daily movie and series picks to the legacy
-  Jellyfin Web home screen. Report issues or recommend improvements on
-  <a href="https://github.com/MFerretti27/DailySpotlight/issues">GitHub</a>.
-  <br><br>Other recommended plugins:
-  <a href="https://github.com/MFerretti27/StudioHubs">StudioHubs</a>,
-  <a href="https://github.com/MFerretti27/HomeFusion">HomeFusion</a>, and
-  <a href="https://github.com/MFerretti27/JellyfinEnhancedSearch">Jellyfin Enhanced Search</a>.
+  Adds a configurable row of daily movie and series picks to the 
+  Jellyfin home screen. Report issues:
+  https://github.com/MFerretti27/DailySpotlight/issues
 category: "General"
 owner: "DailySpotlight contributors"
 artifacts:
