@@ -41,8 +41,9 @@ test('catalog description matches build metadata and includes a plain-text issue
     const yamlDescription = /^description: >-\n((?:  .*\n)+)/m.exec(buildYaml);
     assert.ok(yamlDescription);
     assert.equal(description, yamlDescription[1].trim().split(/\n  /).join(' '));
+    assert.match(description, /report issues or recommend improvements/i);
     assert.ok(description.includes('https://github.com/MFerretti27/DailySpotlight/issues'));
-    assert.doesNotMatch(description, /<a\b|recommend/i);
+    assert.doesNotMatch(description, /<a\b/i);
 });
 
 test('preserves and sorts published releases with clickable changelog links', async () => {
